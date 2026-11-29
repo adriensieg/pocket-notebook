@@ -1,0 +1,42 @@
+# ── Dependencies ──────────────────────────────
+node_modules/
+editor/node_modules/
+
+# ── Cloudflare / Wrangler local state ─────────
+.wrangler/
+.mf/
+
+# ── Secrets (NEVER commit) ────────────────────
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Your personal data (stays on your machine) ─
+# Python-version data used once for the import
+data/
+# D1 exports made by `npm run backup`
+backups/
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# ── Logs & temp ───────────────────────────────
+*.log
+npm-debug.log*
+tmp/
+.cache/
+coverage/
+
+# ── OS / editor junk ──────────────────────────
+.DS_Store
+Thumbs.db
+._*
+.vscode/
+.idea/
+*.swp

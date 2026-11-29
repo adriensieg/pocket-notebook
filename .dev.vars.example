@@ -1,0 +1,7 @@
+# Secrets for running LearnHub on your computer (npm run dev).
+# Copy this file:   cp .dev.vars.example .dev.vars   then fill in the values.
+# .dev.vars is never uploaded to GitHub or Cloudflare.
+# On Cloudflare, the same names are set with `npx wrangler secret put <NAME>`.
+
+GEMINI_API_KEY="paste-your-gemini-key"
+APP_PASSWORD="choose-a-password"

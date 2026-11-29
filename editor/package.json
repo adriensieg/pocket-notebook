@@ -1,0 +1,19 @@
+{
+  "name": "learnhub-editor",
+  "private": true,
+  "description": "Source of public/static/editor.bundle.js (Tiptap-based article editor). Only needed to change the editor; the built file is already in public/static.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/editor.js --bundle --minify --format=iife --target=es2019,safari14 --legal-comments=linked --outfile=../public/static/editor.bundle.js"
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.32.0",
+    "@tiptap/extension-highlight": "3.32.0",
+    "@tiptap/extension-table": "3.32.0",
+    "@tiptap/extensions": "3.32.0",
+    "@tiptap/pm": "3.32.0",
+    "@tiptap/starter-kit": "3.32.0",
+    "esbuild": "^0.25.0",
+    "katex": "^0.18.10"
+  }
+}

@@ -1,0 +1,45 @@
+// LearnHub — Cloudflare Worker configuration
+// Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learnhub",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+
+  // The app (HTML, CSS, JS, icons, service worker) is served from public/ by
+  // Cloudflare for free. Only /api/* and /uploads/* run the Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/uploads/*"]
+  },
+
+  // Your EXISTING database (it already holds your words, articles and photos).
+  // This is the ID of your live database ("learnhub"). Never change it.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learnhub",
+      "database_id": "ffc64753-a01f-45fc-ac08-0687aee768eb"
+    }
+  ],
+
+  // Plain settings (not secret). Change and redeploy.
+  "vars": {
+    "GEMINI_MODEL": "gemini-flash-latest",
+    "QUIZ_SIZE": "5",
+    // Decides when "today" starts for the daily challenge and streak.
+    "TIMEZONE": "Europe/Paris",
+    // Size limit of the free D1 database, used for the storage gauge.
+    "STORAGE_LIMIT_MB": "500"
+  },
+
+  // Free logs in the dashboard (Workers & Pages > learnhub > Logs)
+  "observability": { "enabled": true }
+
+  // Secrets are NOT written here. Set them once with:
+  //   npx wrangler secret put GEMINI_API_KEY
+  //   npx wrangler secret put APP_PASSWORD
+  // For local runs they come from the .dev.vars file.
+}

@@ -1,0 +1,20 @@
+{
+  "name": "learnhub",
+  "version": "2.0.0",
+  "description": "LearnHub \u2014 vocabulary and coding notebook. Cloudflare Workers + D1, installable on iPhone.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "node scripts/check-config.mjs && wrangler deploy",
+    "import:local": "node scripts/import-data.mjs --local",
+    "logs": "wrangler tail",
+    "backup": "mkdir -p backups && wrangler d1 export learnhub --remote --output backups/learnhub-$(date +%Y-%m-%d-%H%M).sql && echo 'Backup saved in the backups folder'",
+    "restore-point": "wrangler d1 time-travel info learnhub",
+    "count": "wrangler d1 execute learnhub --remote --command \"SELECT (SELECT COUNT(*) FROM vocab) AS words, (SELECT COUNT(*) FROM articles) AS articles, (SELECT COUNT(*) FROM uploads) AS photos\"",
+    "import:remote:ONLY-FOR-FIRST-MIGRATION": "node scripts/import-data.mjs --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.149.0"
+  },
+  "private": true,
+  "type": "module"
+}
